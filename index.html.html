@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<style>
+/* Հիմնական ոճեր */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f9;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Վերնագիր */
+header {
+  background: #0077cc;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 10px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Թեմայի կոճակ */
+#themeBtn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  padding: 8px;
+  cursor: pointer;
+}
+
+/* Սլայդեր */
+.slider {
+  text-align: center;
+  margin: 20px;
+}
+
+.slideshow img {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Կապի ձև */
+.contact {
+  padding: 20px;
+  text-align: center;
+}
+
+form input, form textarea {
+  display: block;
+  width: 80%;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+form button {
+  padding: 10px 20px;
+  background: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #005fa3;
+}
+
+/* Մութ ռեժիմ */
+.dark {
+  background: #121212;
+  color: #f1f1f1;
+}
+
+.dark header {
+  background: #1e1e1e;
+}
+
+.dark nav ul li a {
+  color: #f1f1f1;
+}
+
+.dark footer {
+  background: #1e1e1e;
+}
+
+.dark button {
+  background: #333;
+  color: #f1f1f1;
+}
+
+.dark form input,
+.dark form textarea {
+  background: #222;
+  color: #f1f1f1;
+  border: 1px solid #555;
+}
+
+/* Մութ ռեժիմի անցում (ընթացիկ) էֆեկտներ */
+.dark body, 
+.dark header, 
+.dark footer, 
+.dark nav ul li a, 
+.dark button, 
+.dark form input, 
+.dark form textarea {
+  transition: background 0.3s, color 0.3s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+
+</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Իմ Կայքը</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Բարի գալուստ իմ կայք 🌐</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Գլխավոր</a></li>
+        <li><a href="#slider">Նկարներ</a></li>
+        <li><a href="#contact">Կապ</a></li>
+      </ul>
+    </nav>
+    <button id="themeBtn">🌙</button>
+  </header>
+
+  <main>
+    <!-- Գլխավոր -->
+    <section id="home" class="intro">
+      <h2>Ողջույն!</h2>
+      <p>Սա ֆունկցիոնալ կայք է, պատրաստված HTML, CSS և JavaScript-ով։</p>
+    </section>
+
+    <!-- Նկարների սլայդեր -->
+    <section id="slider" class="slider">
+      <h2>Նկարների Սլայդեր</h2>
+      <div class="slideshow">
+        <img id="slide" src="images/img1.jpg" alt="Նկար">
+      </div>
+      <button onclick="prevSlide()">⬅️</button>
+      <button onclick="nextSlide()">➡️</button>
+    </section>
+
+    <!-- Կապի ձև -->
+    <section id="contact" class="contact">
+      <h2>Կապ մեզ հետ</h2>
+      <form id="contactForm">
+        <input type="text" placeholder="Անուն" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Հաղորդագրություն" required></textarea>
+        <button type="submit">Ուղարկել</button>
+      </form>
+      <p id="formMessage"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Իմ Կայք․ Բոլոր իրավունքները պաշտպանված են։</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
